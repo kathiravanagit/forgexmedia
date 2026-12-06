@@ -406,7 +406,7 @@ export function BookingCall() {
 
         {/* Details */}
         <div className="p-6 lg:col-span-5 md:p-8">
-          <p className="text-[0.58rem] tracking-[0.18em] uppercase text-paper/60">
+          <p className="text-[0.58rem] tracking-[0.18em] uppercase text-paper/60 sm:flex sm:h-8 sm:items-center">
             2. Pick a time
           </p>
           <div className="mt-4 grid grid-cols-3 gap-1.5">
