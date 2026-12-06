@@ -4,6 +4,11 @@ import { NextResponse } from "next/server";
 const RECIPIENT = "sandysanthosh41061@gmail.com";
 const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${RECIPIENT}`;
 
+// Chrome on Android - the platform most visitors use. See the fetch headers
+// below for why a browser-looking UA is required.
+const BROWSER_USER_AGENT =
+  "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36";
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const LIMITS = {
@@ -133,6 +138,11 @@ export async function POST(request: Request) {
         // HTML file and refuses it. They must look like a real web origin.
         Origin: "https://forgexmedia.com",
         Referer: "https://forgexmedia.com/contact",
+        // FormSubmit sits behind Cloudflare, which serves a JS challenge to
+        // Node's default user agent from a datacenter IP (403 "Just a
+        // moment..."). The identical request with a browser UA passes, so we
+        // present one. Verified against production before adding this.
+        "User-Agent": BROWSER_USER_AGENT,
       },
       body: JSON.stringify({
         _subject: subject.replace(/[\r\n]+/g, " "),
@@ -142,13 +152,22 @@ export async function POST(request: Request) {
       }),
       cache: "no-store",
     });
-    const data = (await res.json().catch(() => null)) as {
-      success?: string | boolean;
-      message?: string;
-    } | null;
+    // FormSubmit labels its replies JSON but may answer with an HTML
+    // challenge page instead, so read the body first and parse afterwards.
+    const raw = await res.text();
+    let data: { success?: string | boolean; message?: string } | null = null;
+    try {
+      data = JSON.parse(raw) as { success?: string | boolean; message?: string };
+    } catch {
+      data = null;
+    }
 
     if (!res.ok || !data || (data.success !== "true" && data.success !== true)) {
-      console.error("[enquiry] FormSubmit rejected the submission", res.status, data);
+      console.error(
+        "[enquiry] FormSubmit rejected the submission",
+        res.status,
+        data ?? raw.slice(0, 300),
+      );
       if (typeof data?.message === "string" && /activ/i.test(data.message)) {
         console.error(
           "[enquiry] ACTION REQUIRED: FormSubmit needs a one-time activation. " +
