@@ -34,18 +34,18 @@ npm start
 
 1. **Google Form** — `site.googleFormUrl` in `src/lib/site.ts` points at the live
    form and is linked below the contact form and in the success state.
-2. **Contact form** — the form validates in the browser and shows a success
-   state that links to WhatsApp and the Google Form, but does not post anywhere
-   yet. Wire `ContactForm` in `src/components/contact-form.tsx` to a Sheet
-   endpoint or form service.
+2. **Contact + booking delivery** — both forms POST to `/api/enquiry`, which
+   validates, applies a honeypot and a per-IP burst limit, then forwards to
+   FormSubmit for delivery to `sandysanthosh41061@gmail.com`. FormSubmit scopes
+   activation per origin, so serving the site from a new domain needs one
+   "Activate Form" click for that origin.
 3. **Booking calendar** — confirms in the UI, offers an `.ics` download and a
-   WhatsApp confirmation. Connect it to a real calendar/booking backend before
-   launch.
-4. **Email + socials** — `site.email` and `site.socials` are placeholders.
+   WhatsApp confirmation, and emails the request. Connect it to a real
+   calendar/booking backend before launch.
+4. **Socials** — `site.email` is live; `site.socials` are `#` placeholders.
+   Replace them with the real profile URLs.
 5. **Domain** — `metadataBase` in `src/app/layout.tsx` points at
-   `forgexmedia.com`; update it to the live domain.
-6. **Testimonials** — sample copy. Replace with approved client quotes before
-   launch.
+   `forgexmedia.vercel.app`. Update it when a custom domain goes live.
 
 ## Palette & type
 

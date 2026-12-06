@@ -24,7 +24,7 @@ const dmSans = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://forgexmedia.com"),
+  metadataBase: new URL("https://forgexmedia.vercel.app"),
   title: {
     default: "Forgexmedia - Digital marketing & personal branding",
     template: "%s - Forgexmedia",
