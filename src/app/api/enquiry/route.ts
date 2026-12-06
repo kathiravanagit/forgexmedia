@@ -9,6 +9,10 @@ const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${RECIPIENT}`;
 const BROWSER_USER_AGENT =
   "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36";
 
+// FormSubmit scopes its one-time activation to this origin, so it must match
+// the domain the site is served from.
+const SITE_ORIGIN = "https://forgexmedia.vercel.app";
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const LIMITS = {
@@ -136,8 +140,10 @@ export async function POST(request: Request) {
         Accept: "application/json",
         // FormSubmit treats a POST without these as if it came from a local
         // HTML file and refuses it. They must look like a real web origin.
-        Origin: "https://forgexmedia.com",
-        Referer: "https://forgexmedia.com/contact",
+        // Activation is scoped to this origin, so changing it means the new
+        // domain needs its own one-time "Activate Form" click.
+        Origin: SITE_ORIGIN,
+        Referer: `${SITE_ORIGIN}/contact`,
         // FormSubmit sits behind Cloudflare, which serves a JS challenge to
         // Node's default user agent from a datacenter IP (403 "Just a
         // moment..."). The identical request with a browser UA passes, so we
@@ -172,7 +178,9 @@ export async function POST(request: Request) {
         console.error(
           "[enquiry] ACTION REQUIRED: FormSubmit needs a one-time activation. " +
             "Open the sandysanthosh41061@gmail.com inbox and click the " +
-            "'Activate Form' link. Submissions fail until that is done.",
+            "'Activate Form' link for " +
+            SITE_ORIGIN +
+            ". Submissions fail until that is done.",
         );
       }
       return fail(
