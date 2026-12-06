@@ -59,6 +59,8 @@ export function BookingCall() {
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [done, setDone] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
 
   const today = useMemo(() => {
     if (!mounted) return null;
@@ -131,10 +133,11 @@ export function BookingCall() {
     setEmail("");
     setPhone("");
     setErrors({});
+    setSendError(null);
     setView(null);
   };
 
-  const submit = (event: React.FormEvent<HTMLFormElement>) => {
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const next: Errors = {};
     if (!selectedDate) next.date = "Pick a date.";
@@ -148,8 +151,34 @@ export function BookingCall() {
       next.phone = "Add a number for the call.";
 
     setErrors(next);
+    setSendError(null);
     if (Object.keys(next).length > 0) return;
-    setDone(true);
+
+    setSending(true);
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "booking",
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          date: selectedDate,
+          time: selectedTime,
+          type: callType,
+          service,
+        }),
+      });
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      setDone(true);
+    } catch {
+      setSendError(
+        "We could not send that just now. Please try again, or message us on WhatsApp.",
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   const bookingWhatsApp = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
@@ -541,10 +570,33 @@ export function BookingCall() {
             ) : null}
           </div>
 
-          <button type="submit" className="btn btn-primary mt-6 w-full justify-between">
-            Book my free call
+          <button
+            type="submit"
+            disabled={sending}
+            className="btn btn-primary mt-6 w-full justify-between disabled:cursor-wait disabled:opacity-70"
+          >
+            {sending ? "Sending…" : "Book my free call"}
             <span aria-hidden="true">↗</span>
           </button>
+
+          {sendError ? (
+            <p
+              role="alert"
+              className="mt-3 border-l-2 border-crimson pl-3 text-[0.7rem] leading-relaxed text-paper"
+            >
+              {sendError}
+            </p>
+          ) : null}
+
+          {/* Honeypot: hidden from real visitors, filled by bots */}
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="absolute -left-[9999px] h-px w-px opacity-0"
+          />
 
           <p className="mt-3 text-[0.6rem] leading-relaxed text-paper/45">
             Prefer to type? Use the form below, or{" "}

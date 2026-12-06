@@ -37,8 +37,10 @@ export function ContactForm() {
   );
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") ?? "").trim();
@@ -53,9 +55,35 @@ export function ContactForm() {
     if (!message) next.message = "A sentence about the project is enough.";
 
     setErrors(next);
+    setSendError(null);
     if (Object.keys(next).length > 0) return;
 
-    setSent(true);
+    setSending(true);
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind: "enquiry",
+          name,
+          email,
+          message,
+          brand: String(data.get("brand") ?? "").trim(),
+          phone: String(data.get("phone") ?? "").trim(),
+          service: String(data.get("service") ?? "").trim(),
+          budget: String(data.get("budget") ?? "").trim(),
+          website: String(data.get("website") ?? ""),
+        }),
+      });
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      setSent(true);
+    } catch {
+      setSendError(
+        "We could not send that just now. Please try again, or message us on WhatsApp.",
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   if (sent) {
@@ -106,7 +134,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="grid gap-x-8 gap-y-2 sm:grid-cols-2"
+      className="relative grid gap-x-8 gap-y-2 sm:grid-cols-2"
     >
       <div className="sm:col-span-1">
         <label htmlFor="name" className="eyebrow text-ink/62">
@@ -234,9 +262,32 @@ export function ContactForm() {
         ) : null}
       </div>
 
+      {/* Honeypot: hidden from real visitors, filled by bots */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-px w-px opacity-0"
+      />
+
+      {sendError ? (
+        <p
+          role="alert"
+          className="mt-4 border-l-2 border-crimson pl-3 text-[0.78rem] leading-relaxed text-crimson sm:col-span-2"
+        >
+          {sendError}
+        </p>
+      ) : null}
+
       <div className="mt-6 flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <button type="submit" className="btn btn-primary group">
-          Send enquiry
+        <button
+          type="submit"
+          disabled={sending}
+          className="btn btn-primary group disabled:cursor-wait disabled:opacity-70"
+        >
+          {sending ? "Sending…" : "Send enquiry"}
           <span className="arrow-move" aria-hidden="true">
             ↗
           </span>
