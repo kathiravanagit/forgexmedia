@@ -39,8 +39,43 @@ function timeTo24Hour(time: string) {
   return `${pad(hour)}:${pad(minute)}`;
 }
 
-function icsStamp(dateKey: string, time: string) {
-  return `${dateKey.replace(/-/g, "")}T${timeTo24Hour(time).replace(":", "")}00`;
+// Booking slots are wall-clock times in booking.timezone. Some calendar
+// clients ignore a bare TZID that ships no VTIMEZONE block and read the value
+// as UTC, landing the event five and a half hours late. Emit the instant as
+// UTC instead - a trailing Z parses identically in every client.
+function tzOffsetMinutes(utcMs: number, timeZone: string) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    hour12: false,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).formatToParts(new Date(utcMs));
+  const part = (type: string) =>
+    Number(parts.find((p) => p.type === type)?.value ?? 0);
+  // Read the wall-clock time back as if it were UTC, then diff against the
+  // instant it was asked about.
+  return (
+    Date.UTC(
+      part("year"),
+      part("month") - 1,
+      part("day"),
+      part("hour") % 24,
+      part("minute"),
+    ) - utcMs
+  );
+}
+
+// India keeps a fixed UTC+05:30 with no DST, so resolving the offset against
+// the naive reading is exact.
+function icsStamp(dateKey: string, time: string, addMinutes = 0) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  const [hour, minute] = timeTo24Hour(time).split(":").map(Number);
+  const naive = Date.UTC(year, month - 1, day, hour, minute + addMinutes);
+  const instant = new Date(naive - tzOffsetMinutes(naive, booking.timezone));
+  return `${instant.toISOString().replace(/[-:]/g, "").split(".")[0]}Z`;
 }
 
 export function BookingCall() {
@@ -188,21 +223,7 @@ export function BookingCall() {
   const downloadCalendar = () => {
     if (!selectedDate || !selectedTime) return;
     const start = icsStamp(selectedDate, selectedTime);
-    const [datePart, timePart] = start.split("T");
-    const [hour, minute] = [
-      Number(timePart.slice(0, 2)),
-      Number(timePart.slice(2, 4)),
-    ];
-    const endDate = new Date(
-      Number(datePart.slice(0, 4)),
-      Number(datePart.slice(4, 6)) - 1,
-      Number(datePart.slice(6, 8)),
-      hour,
-      minute + 30,
-    );
-    const end = `${endDate.getFullYear()}${pad(endDate.getMonth() + 1)}${pad(
-      endDate.getDate(),
-    )}T${pad(endDate.getHours())}${pad(endDate.getMinutes())}00`;
+    const end = icsStamp(selectedDate, selectedTime, 30);
 
     const stamp = `${new Date().toISOString().replace(/[-:]/g, "").split(".")[0]}Z`;
     const ics = [
@@ -213,8 +234,8 @@ export function BookingCall() {
       "BEGIN:VEVENT",
       `UID:${Date.now()}@forgexmedia`,
       `DTSTAMP:${stamp}`,
-      `DTSTART;TZID=${booking.timezone}:${start}`,
-      `DTEND;TZID=${booking.timezone}:${end}`,
+      `DTSTART:${start}`,
+      `DTEND:${end}`,
       "SUMMARY:Forgexmedia strategy call",
       `DESCRIPTION:30-minute strategy call (${callType}) about ${service}.`,
       `LOCATION:${callType}`,
