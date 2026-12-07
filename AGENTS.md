@@ -15,15 +15,3 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
-
-## Brand palette rules
-
-Beige `#E8DCC8` / crimson `#C8102E` / black `#111111` (black always as the
-`gradient-ink` gradient, never a flat fill).
-
-Crimson on beige only works at display size or as a solid fill. Small red
-text, eyebrows, numbering, error text, red-at-opacity borders and thin red
-rules on beige anti-alias into pink — use `text-ink` / `border-ink` there.
-Keep crimson for: solid fills (`bg-crimson` buttons, marquee bands, the
-form's top rule), display-size accents (headline words and periods), the
-logo mark, and anything on a black surface.
