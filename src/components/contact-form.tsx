@@ -90,7 +90,7 @@ export function ContactForm() {
     return (
       <div className="flex min-h-104 flex-col justify-between border border-line bg-card p-8 md:p-10">
         <div>
-          <p className="eyebrow text-crimson">Request received</p>
+          <p className="eyebrow text-ink">Request received</p>
           <h3 className="display mt-6 text-[clamp(1.9rem,3.2vw,2.6rem)]">
             Thank you - we&apos;ll take it from here.
           </h3>
@@ -119,7 +119,7 @@ export function ContactForm() {
         </div>
         {site.googleFormUrl ? (
           <div className="mt-8 border-t border-line pt-6">
-            <p className="eyebrow text-crimson">After WhatsApp</p>
+            <p className="eyebrow text-ink">After WhatsApp</p>
             <p className="mt-4 max-w-lg text-[0.95rem] leading-[2.1] text-ink">
               Fill this <GoogleFormLink /> to connect with us. We&apos;ll reach
               out to you.
@@ -138,7 +138,7 @@ export function ContactForm() {
     >
       <div className="sm:col-span-1">
         <label htmlFor="name" className="eyebrow text-ink/62">
-          Your name <span className="text-crimson">*</span>
+          Your name <span className="text-ink">*</span>
         </label>
         <input
           id="name"
@@ -151,7 +151,7 @@ export function ContactForm() {
           aria-describedby={errors.name ? "name-error" : undefined}
         />
         {errors.name ? (
-          <p id="name-error" className="mt-2 text-[0.7rem] text-crimson">
+          <p id="name-error" className="mt-2 text-[0.7rem] text-ink">
             {errors.name}
           </p>
         ) : null}
@@ -159,7 +159,7 @@ export function ContactForm() {
 
       <div className="sm:col-span-1">
         <label htmlFor="email" className="eyebrow text-ink/62">
-          Email <span className="text-crimson">*</span>
+          Email <span className="text-ink">*</span>
         </label>
         <input
           id="email"
@@ -172,7 +172,7 @@ export function ContactForm() {
           aria-describedby={errors.email ? "email-error" : undefined}
         />
         {errors.email ? (
-          <p id="email-error" className="mt-2 text-[0.7rem] text-crimson">
+          <p id="email-error" className="mt-2 text-[0.7rem] text-ink">
             {errors.email}
           </p>
         ) : null}
@@ -244,7 +244,7 @@ export function ContactForm() {
 
       <div className="sm:col-span-2">
         <label htmlFor="message" className="eyebrow text-ink/62">
-          The short version <span className="text-crimson">*</span>
+          The short version <span className="text-ink">*</span>
         </label>
         <textarea
           id="message"
@@ -256,7 +256,7 @@ export function ContactForm() {
           aria-describedby={errors.message ? "message-error" : undefined}
         />
         {errors.message ? (
-          <p id="message-error" className="mt-2 text-[0.7rem] text-crimson">
+          <p id="message-error" className="mt-2 text-[0.7rem] text-ink">
             {errors.message}
           </p>
         ) : null}
@@ -275,7 +275,7 @@ export function ContactForm() {
       {sendError ? (
         <p
           role="alert"
-          className="mt-4 border-l-2 border-crimson pl-3 text-[0.78rem] leading-relaxed text-crimson sm:col-span-2"
+          className="mt-4 border-l-2 border-ink pl-3 text-[0.78rem] leading-relaxed text-ink sm:col-span-2"
         >
           {sendError}
         </p>
@@ -304,7 +304,7 @@ export function ContactForm() {
             className="absolute inset-x-0 top-0 h-[3px] bg-crimson"
             aria-hidden="true"
           />
-          <p className="eyebrow text-crimson">Prefer a form?</p>
+          <p className="eyebrow text-ink">Prefer a form?</p>
           <p className="mt-4 max-w-xl text-[1.02rem] leading-[2.1] text-ink">
             Fill this <GoogleFormLink /> to connect with us. We&apos;ll reach
             out to you.

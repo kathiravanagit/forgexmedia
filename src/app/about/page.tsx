@@ -90,7 +90,7 @@ export default function AboutPage() {
 
           <div className="lg:col-span-5 lg:col-start-8">
             <Reveal>
-              <p className="eyebrow text-crimson">A note from the studio</p>
+              <p className="eyebrow text-ink">A note from the studio</p>
               <p className="display mt-6 text-[clamp(1.6rem,2.8vw,2.4rem)] leading-[1.18]">
                 Most agencies sell you output. We would rather sell you a
                 position - then make the output impossible to ignore.
@@ -162,7 +162,7 @@ export default function AboutPage() {
           {principles.map((item, i) => (
             <Reveal key={item.n} delay={i * 0.04}>
               <div className="grid gap-3 border-b border-line py-6 md:grid-cols-12 md:items-baseline md:gap-8 md:py-7">
-                <span className="text-[0.6rem] tracking-[0.18em] text-crimson md:col-span-1">
+                <span className="text-[0.6rem] tracking-[0.18em] text-ink md:col-span-1">
                   {item.n}
                 </span>
                 <h3 className="display text-[1.3rem] md:col-span-4 md:text-[1.5rem]">

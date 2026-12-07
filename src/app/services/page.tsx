@@ -40,14 +40,14 @@ export default function ServicesPage() {
               className="group flex items-center justify-between gap-6 border-b border-line py-3.5"
             >
               <span className="flex items-baseline gap-4">
-                <span className="text-[0.58rem] tracking-[0.18em] text-crimson">
+                <span className="text-[0.58rem] tracking-[0.18em] text-ink">
                   {service.n}
                 </span>
                 <span className="display text-[1.02rem] transition-transform duration-300 group-hover:translate-x-1">
                   {service.title}
                 </span>
               </span>
-              <span className="text-[0.55rem] tracking-[0.14em] text-ink/55 transition-colors group-hover:text-crimson">
+              <span className="text-[0.55rem] tracking-[0.14em] text-ink/55 transition-colors group-hover:text-ink">
                 ↓
               </span>
             </a>
@@ -65,7 +65,7 @@ export default function ServicesPage() {
           >
             <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-1">
-                <span className="display text-[1.1rem] text-crimson">
+                <span className="display text-[1.1rem] text-ink">
                   {service.n}
                 </span>
               </div>
@@ -74,7 +74,7 @@ export default function ServicesPage() {
                 <h2 className="display text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.02]">
                   {service.title}
                 </h2>
-                <p className="mt-3 text-[0.72rem] tracking-[0.14em] uppercase text-crimson">
+                <p className="mt-3 text-[0.72rem] tracking-[0.14em] uppercase text-ink">
                   {service.tagline}
                 </p>
                 <Link
@@ -98,7 +98,7 @@ export default function ServicesPage() {
                         key={item}
                         className="flex items-start gap-2 text-[0.82rem] leading-snug"
                       >
-                        <span className="mt-0.5 text-crimson">+</span>
+                        <span className="mt-0.5 text-ink">+</span>
                         {item}
                       </li>
                     ))}

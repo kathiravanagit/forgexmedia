@@ -67,14 +67,14 @@ export function SiteNav() {
                 className={cn(
                   "group relative py-2 text-[0.68rem] font-bold tracking-[0.16em] uppercase transition-colors",
                   isActive(item.href)
-                    ? "text-crimson"
+                    ? "text-ink"
                     : "text-ink/70 hover:text-ink",
                 )}
               >
                 {item.label}
                 <span
                   className={cn(
-                    "absolute -bottom-0.5 left-0 h-px bg-crimson transition-all duration-500",
+                    "absolute -bottom-0.5 left-0 h-px bg-ink transition-all duration-500",
                     isActive(item.href)
                       ? "w-full"
                       : "w-0 group-hover:w-full",
@@ -87,7 +87,7 @@ export function SiteNav() {
           <div className="flex items-center gap-3">
             <a
               href={`tel:+${site.whatsappNumber}`}
-              className="hidden text-[0.68rem] font-bold tracking-[0.12em] text-ink/66 transition-colors hover:text-crimson xl:block"
+              className="hidden text-[0.68rem] font-bold tracking-[0.12em] text-ink/66 transition-colors hover:text-ink xl:block"
             >
               {site.phoneDisplay}
             </a>
@@ -121,7 +121,7 @@ export function SiteNav() {
         </div>
         <div
           ref={progress}
-          className="h-px origin-left scale-x-0 bg-crimson"
+          className="h-px origin-left scale-x-0 bg-ink"
           aria-hidden="true"
         />
       </header>

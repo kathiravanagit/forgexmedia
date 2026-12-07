@@ -45,7 +45,7 @@ export function GrowthSystem({ className }: { className?: string }) {
     >
       {/* Top header bar */}
       <div className="flex items-center justify-between border-b border-line px-3 py-2.5 sm:px-6 sm:py-4">
-        <span className="text-[0.5rem] sm:text-[0.6rem] tracking-[0.2em] uppercase text-red font-bold">
+        <span className="text-[0.5rem] sm:text-[0.6rem] tracking-[0.2em] uppercase text-charcoal font-bold">
           One Team
         </span>
         <span className="text-[0.5rem] sm:text-[0.6rem] tracking-[0.2em] uppercase text-charcoal/50">
@@ -109,11 +109,11 @@ export function GrowthSystem({ className }: { className?: string }) {
       <div className="border-t border-line px-3 py-2.5 sm:px-6 sm:py-4">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.45rem] sm:text-[0.5rem] tracking-[0.16em] uppercase text-charcoal/50">
           <span>Strategy</span>
-          <span className="text-red">→</span>
+          <span className="text-charcoal">→</span>
           <span>Content</span>
-          <span className="text-red">→</span>
+          <span className="text-charcoal">→</span>
           <span>Production</span>
-          <span className="text-red">→</span>
+          <span className="text-charcoal">→</span>
           <span>Growth</span>
         </div>
       </div>

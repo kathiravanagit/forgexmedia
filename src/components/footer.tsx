@@ -28,7 +28,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-[0.62rem] tracking-[0.18em] uppercase text-crimson mb-4">
+            <p className="text-[0.62rem] tracking-[0.18em] uppercase text-ink mb-4">
               Navigate
             </p>
             <ul className="space-y-3 text-[0.8rem]">
@@ -36,7 +36,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="hover:text-crimson transition-colors"
+                    className="hover:text-ink transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -46,7 +46,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-[0.62rem] tracking-[0.18em] uppercase text-crimson mb-4">
+            <p className="text-[0.62rem] tracking-[0.18em] uppercase text-ink mb-4">
               Contact
             </p>
             <ul className="space-y-3 text-[0.8rem]">
@@ -56,7 +56,7 @@ export default function Footer() {
                     href={item.href}
                     target={item.blank ? "_blank" : undefined}
                     rel={item.blank ? "noopener noreferrer" : undefined}
-                    className="hover:text-crimson transition-colors"
+                    className="hover:text-ink transition-colors"
                   >
                     {item.label}
                   </a>
@@ -66,7 +66,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-[0.62rem] tracking-[0.18em] uppercase text-crimson mb-4">
+            <p className="text-[0.62rem] tracking-[0.18em] uppercase text-ink mb-4">
               Studio
             </p>
             <p className="text-[0.8rem]">{site.location}</p>

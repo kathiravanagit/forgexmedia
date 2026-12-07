@@ -10,7 +10,7 @@ export function ServiceIndex({ services }: { services: Service[] }) {
             href={`/services#${service.slug}`}
             className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-2 py-5 md:grid-cols-[3.5rem_1.5fr_1fr_auto] md:gap-x-8 md:py-7"
           >
-            <span className="text-[0.62rem] tracking-[0.18em] text-crimson transition-transform duration-500 group-hover:-translate-y-1">
+            <span className="text-[0.62rem] tracking-[0.18em] text-ink transition-transform duration-500 group-hover:-translate-y-1">
               {service.n}
             </span>
             <span className="display text-[1.55rem] leading-[1.05] transition-transform duration-500 ease-out group-hover:translate-x-1.5 md:text-[2.15rem]">

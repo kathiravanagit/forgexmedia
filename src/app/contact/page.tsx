@@ -35,7 +35,7 @@ export default function ContactPage() {
       <section id="book" className="scroll-mt-24 border-b border-line">
         <div className="container-x py-16 md:py-20">
           <Reveal>
-            <p className="eyebrow text-crimson">Book your strategy call</p>
+            <p className="eyebrow text-ink">Book your strategy call</p>
             <h2 className="display mt-5 max-w-[24ch] text-[clamp(1.9rem,3.4vw,2.8rem)]">
               Choose a time that works.
             </h2>
@@ -54,7 +54,7 @@ export default function ContactPage() {
         <div className="container-x grid gap-14 py-16 md:py-24 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="eyebrow text-crimson">Or send a brief</p>
+              <p className="eyebrow text-ink">Or send a brief</p>
               <h2 className="display mt-5 text-[clamp(1.9rem,3.4vw,2.8rem)]">
                 Start with the short version.
               </h2>
@@ -108,7 +108,7 @@ export default function ContactPage() {
                     <span className="text-ink/60">Email</span>
                     <a
                       href={`mailto:${site.email}`}
-                      className="text-right transition-colors hover:text-crimson"
+                      className="text-right transition-colors hover:text-ink"
                     >
                       {site.email}
                     </a>
@@ -119,7 +119,7 @@ export default function ContactPage() {
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-right transition-colors hover:text-crimson"
+                      className="text-right transition-colors hover:text-ink"
                     >
                       {site.phoneDisplay}
                     </a>
@@ -138,7 +138,7 @@ export default function ContactPage() {
       <section className="container-x py-20 md:py-24">
         <div className="grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <p className="eyebrow text-crimson">FAQ</p>
+            <p className="eyebrow text-ink">FAQ</p>
             <h2 className="display mt-5 text-[clamp(2rem,3.6vw,3rem)]">
               The things people ask first.
             </h2>

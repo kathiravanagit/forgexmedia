@@ -29,7 +29,7 @@ export function SectionHead({
             invert ? "text-paper/62" : "text-ink/60",
           )}
         >
-          <span className={invert ? "text-crimson" : "text-crimson"}>{index}</span>
+          <span className={invert ? "text-crimson" : "text-ink"}>{index}</span>
           {label ? (
             <>
               <span

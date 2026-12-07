@@ -7,7 +7,7 @@ export function FaqList() {
         <details key={item.q} className="group border-b border-line">
           <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
             <span className="flex gap-4">
-              <span className="mt-1 text-[0.6rem] tracking-[0.16em] text-crimson">
+              <span className="mt-1 text-[0.6rem] tracking-[0.16em] text-ink">
                 0{i + 1}
               </span>
               <span className="display text-[1.1rem] leading-snug md:text-[1.35rem]">

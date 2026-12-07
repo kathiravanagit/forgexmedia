@@ -29,7 +29,7 @@ export default function HomePage() {
 
           <div className="mt-10 grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
-              <p className="eyebrow flex items-center gap-3 text-crimson">
+              <p className="eyebrow flex items-center gap-3 text-ink">
                 <span className="h-1.5 w-1.5 bg-crimson" />
                 For founders, experts &amp; small teams
               </p>
@@ -70,7 +70,7 @@ export default function HomePage() {
             <div className="relative lg:col-span-5">
               <div
                 aria-hidden="true"
-                className="absolute inset-0 translate-x-3 translate-y-3 border border-crimson/45"
+                className="absolute inset-0 translate-x-3 translate-y-3 border border-ink/45"
               />
               <GrowthSystem className="w-full" />
             </div>
@@ -164,7 +164,7 @@ export default function HomePage() {
               delay={i * 0.05}
               className="border-t border-line pt-6"
             >
-              <span className="text-[0.62rem] tracking-[0.18em] text-crimson">
+              <span className="text-[0.62rem] tracking-[0.18em] text-ink">
                 {item.k}
               </span>
               <h3 className="display mt-4 text-[1.45rem] leading-tight md:text-[1.6rem]">
@@ -218,7 +218,7 @@ export default function HomePage() {
             {differentiators.map((item, i) => (
               <Reveal key={item.n} delay={i * 0.04}>
                 <div className="group grid gap-3 border-b border-line py-6 transition-colors duration-500 hover:bg-paper/60 md:grid-cols-12 md:items-baseline md:gap-8 md:py-7">
-                  <span className="text-[0.6rem] tracking-[0.18em] text-crimson md:col-span-1">
+                  <span className="text-[0.6rem] tracking-[0.18em] text-ink md:col-span-1">
                     {item.n}
                   </span>
                   <h3 className="display text-[1.3rem] leading-tight md:col-span-5 md:text-[1.55rem]">
@@ -229,7 +229,7 @@ export default function HomePage() {
                   </p>
                   <span
                     aria-hidden="true"
-                    className="hidden justify-self-end text-crimson opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:col-span-1 md:block"
+                    className="hidden justify-self-end text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:col-span-1 md:block"
                   >
                     <LogoMark className="h-3.5 w-3.5" />
                   </span>

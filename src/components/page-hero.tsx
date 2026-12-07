@@ -24,7 +24,7 @@ export function PageHero({
       <div className="container-x pt-10 pb-14 md:pt-14 md:pb-20">
         <div className="flex items-center justify-between gap-4 border-b border-line pb-5">
           <p className="eyebrow text-ink/60">{index}</p>
-          <p className="eyebrow text-crimson">{label}</p>
+          <p className="eyebrow text-ink">{label}</p>
         </div>
 
         <div className="grid gap-10 pt-10 lg:grid-cols-12 lg:gap-12">
