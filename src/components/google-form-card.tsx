@@ -87,8 +87,9 @@ export function GoogleFormCard({
           title={`${form.name} - Forgexmedia`}
           loading="lazy"
           onLoad={() => setLoaded(true)}
+          style={{ height: form.frameHeight }}
           className={cn(
-            "block h-[720px] w-full border-0 transition-opacity duration-500 sm:h-[780px] md:h-[820px]",
+            "block w-full border-0 transition-opacity duration-500",
             loaded ? "opacity-100" : "opacity-0",
           )}
         />
