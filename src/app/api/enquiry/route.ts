@@ -56,6 +56,15 @@ function fail(error: string, status: number, errors?: Record<string, string>) {
   return NextResponse.json({ ok: false, error, errors }, { status });
 }
 
+// If the relay is unreachable the lead is not lost: the full submission is
+// written to the function log so it can be recovered from the dashboard.
+function logUndelivered(subject: string, fields: Record<string, string>) {
+  console.error(
+    "[enquiry] undelivered submission - recover from this log line:",
+    JSON.stringify({ subject, fields }),
+  );
+}
+
 export async function POST(request: Request) {
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -184,6 +193,7 @@ export async function POST(request: Request) {
             ". Submissions fail until that is done.",
         );
       }
+      logUndelivered(subject, fields);
       return fail(
         "We could not send that just now. Please try again or message us on WhatsApp.",
         502,
@@ -193,6 +203,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("[enquiry] delivery failed", error);
+    logUndelivered(subject, fields);
     return fail(
       "We could not send that just now. Please try again or message us on WhatsApp.",
       502,

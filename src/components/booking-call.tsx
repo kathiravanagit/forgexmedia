@@ -208,9 +208,7 @@ export function BookingCall() {
       if (!response.ok) throw new Error(`Request failed: ${response.status}`);
       setDone(true);
     } catch {
-      setSendError(
-        "We could not send that just now. Please try again, or message us on WhatsApp.",
-      );
+      setSendError("We could not send that just now. Please try again.");
     } finally {
       setSending(false);
     }
@@ -601,12 +599,23 @@ export function BookingCall() {
           </button>
 
           {sendError ? (
-            <p
+            <div
               role="alert"
               className="mt-3 border-l-2 border-crimson pl-3 text-[0.7rem] leading-relaxed text-paper"
             >
-              {sendError}
-            </p>
+              <p>{sendError}</p>
+              {selectedDate && selectedTime ? (
+                <a
+                  href={bookingWhatsApp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1.5 border-b border-paper/40 pb-0.5 font-bold transition-colors hover:border-paper"
+                >
+                  Send these details on WhatsApp
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
+            </div>
           ) : null}
 
           {/* Honeypot: hidden from real visitors, filled by bots */}
@@ -620,7 +629,7 @@ export function BookingCall() {
           />
 
           <p className="mt-3 text-[0.6rem] leading-relaxed text-paper/45">
-            Prefer to type? Use the form below, or{" "}
+            Prefer to type? Use the forms below, or{" "}
             <a
               href={whatsappHref}
               target="_blank"
