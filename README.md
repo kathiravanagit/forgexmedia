@@ -32,15 +32,13 @@ npm start
 
 ## Things to replace before launch
 
-1. **Google Forms** — `googleForms` in `src/lib/site.ts` holds both form ids,
-   their card copy and the frame height. Both are embedded on the contact page,
-   each in its own animated card. The second id (`…1FAIpQLSe20…`) is retired:
-   Google answers "file does not exist", so its frame is sized for that page.
-   Replace the id and raise `frameHeight` when a live form takes its place.
-   Each form's own colours live in Google Forms (palette icon), not in the site
-   CSS: set the theme colour to `#C8102E` so the embedded form matches the site.
-   The built-in enquiry form has been removed; only the booking panel still
-   posts to our own API.
+1. **Google Forms** — `googleForms` in `src/lib/site.ts` holds both form ids and
+   their card copy. The contact page links to each form; they are not embedded,
+   so the form opens in Google Forms in a new tab and its own colours (set with
+   the palette icon) apply. The second id (`…1FAIpQLSe20…`) is retired: Google
+   answers "file does not exist". Replace the id, or drop the entry, when a live
+   form takes its place. The built-in enquiry form has been removed; only the
+   booking panel still posts to our own API.
 2. **Booking delivery** — the booking panel POSTs to `/api/enquiry`, which
    validates, applies a honeypot and a per-IP burst limit, then forwards to
    FormSubmit for delivery to `forgexmedia123@gmail.com`. FormSubmit scopes

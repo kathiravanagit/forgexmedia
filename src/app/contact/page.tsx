@@ -58,9 +58,9 @@ export default function ContactPage() {
                 Start with the short version.
               </h2>
               <p className="lede mt-4 max-w-xl">
-                Both forms go straight to our inbox. Nothing here is a
-                commitment - we use it to prepare for the call so you do not
-                have to repeat yourself.
+                Both forms open in Google Forms and go straight to our inbox.
+                Nothing here is a commitment - we use it to prepare for the
+                call so you do not have to repeat yourself.
               </p>
             </Reveal>
 

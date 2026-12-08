@@ -24,12 +24,10 @@ export type SiteForm = {
   name: string;
   blurb: string;
   formId: string;
-  // Height of the frame, in px, measured from the form itself so the whole
-  // form is visible without a second scrollbar inside the frame.
-  frameHeight: number;
 };
 
-// Both forms are embedded on the contact page, each in its own card.
+// Both forms are linked from the contact page, each in its own card. They are
+// not embedded: the form opens in Google Forms in a new tab.
 export const googleForms: SiteForm[] = [
   {
     n: "01",
@@ -37,25 +35,17 @@ export const googleForms: SiteForm[] = [
     blurb:
       "The short version: who you are, what you need, and how we should reach you.",
     formId: "1FAIpQLSemNJfWKpuSUB22DYYsxqAqg7cD2OBLLs9TW1jgZ972y8oGYQ",
-    frameHeight: 2010,
   },
   {
     n: "02",
     name: "Connect with us",
     blurb: "Fill this in and we will reach out to you, usually within one working day.",
-    // This id answers "file does not exist" now, so the frame only needs the
-    // height of Google's error page until it is replaced.
     formId: "1FAIpQLSe20HGkOHE1tBnVJBwSLItGYvcSZJBPq4RFaYTps6Y9fSIl9g",
-    frameHeight: 440,
   },
 ];
 
 export function formViewUrl(form: SiteForm) {
   return `https://docs.google.com/forms/d/e/${form.formId}/viewform`;
-}
-
-export function formEmbedUrl(form: SiteForm) {
-  return `${formViewUrl(form)}?embedded=true`;
 }
 
 export const nav = [
