@@ -29,7 +29,7 @@ export type SiteForm = {
 export const googleForms: SiteForm[] = [
   {
     n: "01",
-    name: "Send an enquiry",
+    name: "Work with us",
     blurb:
       "The short version: who you are, what you need, and how we should reach you.",
     formId: "1FAIpQLSemNJfWKpuSUB22DYYsxqAqg7cD2OBLLs9TW1jgZ972y8oGYQ",
