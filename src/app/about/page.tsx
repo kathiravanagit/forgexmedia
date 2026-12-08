@@ -113,15 +113,6 @@ export default function AboutPage() {
                   found to keep the craft high and the promises honest.
                 </p>
               </div>
-              <div className="mt-8 flex items-center gap-3 border-t border-line pt-5">
-                <span className="h-9 w-9 bg-crimson" aria-hidden="true" />
-                <div>
-                  <p className="text-[0.78rem]">The Forgexmedia studio</p>
-                  <p className="text-[0.62rem] tracking-[0.1em] uppercase text-ink/58">
-                    Strategy · Content · Growth
-                  </p>
-                </div>
-              </div>
             </Reveal>
           </div>
         </div>
