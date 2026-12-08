@@ -69,6 +69,9 @@ export function GoogleFormCard({
       </header>
 
       <div className="form-frame relative border-t border-line bg-white">
+        <noscript>
+          <style>{`.form-loading{display:none}.form-frame iframe{opacity:1}`}</style>
+        </noscript>
         <div
           className={cn("form-loading", loaded && "form-loading-done")}
           aria-hidden="true"
