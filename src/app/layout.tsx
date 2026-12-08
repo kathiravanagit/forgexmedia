@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { SmoothScroll } from "@/components/smooth-scroll";
 import { StickyWhatsApp } from "@/components/sticky-whatsapp";
 import { site } from "@/lib/site";
 
@@ -66,7 +65,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${montserrat.variable} ${dmSans.variable}`}>
       <body className="flex min-h-screen flex-col bg-paper text-ink">
-        <SmoothScroll />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-ink focus:px-4 focus:py-3 focus:text-[0.7rem] focus:tracking-[0.16em] focus:text-paper focus:uppercase"

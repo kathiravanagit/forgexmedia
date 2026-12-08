@@ -49,6 +49,44 @@
   --radius-4xl: 0px;
 }
 
+.scroll-progress {
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes scroll-progress-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .scroll-progress {
+    animation: scroll-progress-fill linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes reveal-enter {
+  from { opacity: 0; transform: translate3d(0, var(--reveal-y, 26px), 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.reveal-on-scroll[data-reveal-ready="true"]:not([data-revealed="true"]) {
+  opacity: 0;
+}
+
+.reveal-on-scroll[data-revealed="true"] {
+  animation: reveal-enter var(--reveal-duration, 1s) cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s) both;
+}
+
+@keyframes split-heading-enter {
+  from { opacity: 0; transform: translate3d(0, 112%, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.split-heading-line {
+  animation: split-heading-enter 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 :root {
   --paper: #e8dcc8;
   --paper-deep: #e8dcc8;
@@ -126,20 +164,6 @@
     outline-offset: 3px;
   }
 
-  /* Lenis */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-  .lenis.lenis-stopped {
-    overflow: hidden;
-  }
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
 }
 
 @layer components {
@@ -553,6 +577,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
+  .reveal-on-scroll,
+  .split-heading-line,
   .spin-slow,
   .orbit-breathe,
   .orbit-breathe-reverse,

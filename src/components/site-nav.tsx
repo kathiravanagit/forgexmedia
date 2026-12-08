@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "@/components/logo";
 import { nav, site, whatsappHref } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -10,23 +10,6 @@ import { cn } from "@/lib/utils";
 export function SiteNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const progress = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      const height =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = height > 0 ? Math.min(y / height, 1) : 0;
-      if (progress.current) {
-        progress.current.style.transform = `scaleX(${ratio})`;
-      }
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -119,11 +102,7 @@ export function SiteNav() {
             </button>
           </div>
         </div>
-        <div
-          ref={progress}
-          className="h-px origin-left scale-x-0 bg-ink"
-          aria-hidden="true"
-        />
+        <div className="scroll-progress h-px origin-left bg-ink" aria-hidden="true" />
       </header>
 
       <div
@@ -134,6 +113,8 @@ export function SiteNav() {
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
+        aria-hidden={!open}
+        inert={!open}
       >
         <div className="container-x flex h-18.5 items-center justify-between border-b border-paper/15">
           <Logo tone="paper" />

@@ -2,17 +2,11 @@
 
 import {
   useEffect,
-  useLayoutEffect,
   useRef,
   type ElementType,
   type ReactNode,
 } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
-
-const useIsoLayoutEffect =
-  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 type RevealProps = {
   children: ReactNode;
@@ -21,7 +15,6 @@ type RevealProps = {
   delay?: number;
   y?: number;
   duration?: number;
-  start?: string;
 };
 
 export function Reveal({
@@ -31,41 +24,43 @@ export function Reveal({
   delay = 0,
   y = 26,
   duration = 1,
-  start = "top 90%",
 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
 
-  useIsoLayoutEffect(() => {
+  useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.set(el, { opacity: 1, y: 0 });
       return;
     }
 
-    gsap.registerPlugin(ScrollTrigger);
+    el.style.setProperty("--reveal-y", `${y}px`);
+    el.style.setProperty("--reveal-duration", `${duration}s`);
+    el.style.setProperty("--reveal-delay", `${delay}s`);
+    el.dataset.revealReady = "true";
 
-    const ctx = gsap.context(() => {
-      gsap.from(el, {
-        y,
-        opacity: 0,
-        duration,
-        delay,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: el,
-          start,
-          once: true,
-        },
-      });
-    }, el);
+    if (!("IntersectionObserver" in window)) {
+      el.dataset.revealed = "true";
+      return;
+    }
 
-    return () => ctx.revert();
-  }, [delay, duration, start, y]);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.dataset.revealed = "true";
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [delay, duration, y]);
 
   return (
-    <Tag ref={ref} className={cn(className)}>
+    <Tag ref={ref} className={cn("reveal-on-scroll", className)}>
       {children}
     </Tag>
   );
