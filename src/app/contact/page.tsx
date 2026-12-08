@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { BookingCall } from "@/components/booking-call";
 import { EnquiryForms } from "@/components/enquiry-forms";
 import { FaqList } from "@/components/faq-list";
@@ -124,11 +123,7 @@ export default function ContactPage() {
           </div>
 
           <Reveal className="mt-12" delay={0.08}>
-            <Suspense
-              fallback={<div className="min-h-[70rem]" aria-hidden="true" />}
-            >
-              <EnquiryForms />
-            </Suspense>
+            <EnquiryForms />
           </Reveal>
         </div>
       </section>
