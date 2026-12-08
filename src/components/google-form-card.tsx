@@ -33,7 +33,7 @@ export function GoogleFormCard({
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -12% 0px" },
+      { threshold: 0 },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -85,7 +85,7 @@ export function GoogleFormCard({
         <iframe
           src={formEmbedUrl(form)}
           title={`${form.name} - Forgexmedia`}
-          loading="lazy"
+          loading="eager"
           onLoad={() => setLoaded(true)}
           style={{ height: form.frameHeight }}
           className={cn(
