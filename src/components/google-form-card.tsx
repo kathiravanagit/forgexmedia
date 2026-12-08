@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils";
 import {
   formEmbedUrl,
   formViewUrl,
+  site,
+  whatsappHref,
   type SiteForm,
 } from "@/lib/site";
 
@@ -94,6 +96,26 @@ export function GoogleFormCard({
           {loaded ? `${form.name} is ready` : `Loading the ${form.name} form`}
         </p>
       </div>
+
+      <p className="border-t border-line px-5 py-3 text-[0.68rem] leading-relaxed text-ink/55 sm:px-7">
+        Form not loading?{" "}
+        <a
+          href={`mailto:${site.email}`}
+          className="text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
+        >
+          Email us
+        </a>{" "}
+        or{" "}
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
+        >
+          WhatsApp
+        </a>
+        .
+      </p>
     </article>
   );
 }
