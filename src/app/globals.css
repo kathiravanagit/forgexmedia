@@ -144,10 +144,10 @@
 
 @layer components {
   .container-x {
+    /* Full-bleed on every screen; only responsive edge padding is kept.
+       (No centered max-width: content spans the viewport at all sizes.) */
     width: 100%;
-    margin-inline: auto;
-    max-width: 96rem;
-    padding-inline: clamp(1.25rem, 4.2vw, 4.5rem);
+    padding-inline: clamp(1rem, 4.2vw, 4.5rem);
   }
 
   .display {

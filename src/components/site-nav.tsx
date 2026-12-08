@@ -56,7 +56,7 @@ export function SiteNav() {
           "sticky top-0 z-50 border-b border-line bg-paper transition-colors duration-500",
         )}
       >
-        <div className="container-x flex h-18.5 items-center justify-between gap-6">
+        <div className="container-x flex h-18.5 items-center justify-between gap-4 lg:gap-6">
           <Logo />
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
