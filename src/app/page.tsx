@@ -22,7 +22,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="hero-wash relative overflow-hidden border-b border-line">
         <div className="container-x pt-10 pb-16 md:pt-14 md:pb-24">
-          <div className="flex items-center justify-between gap-4 text-[0.6rem] tracking-[0.2em] uppercase text-ink/60">
+          <div className="flex items-center justify-between gap-4 text-[0.6rem] tracking-[0.2em] uppercase text-ink/80">
             <p>Digital marketing · Branding · Growth</p>
             <p className="hidden sm:block">Pondicherry</p>
           </div>
@@ -107,7 +107,7 @@ export default function HomePage() {
               <p className="mt-3 text-[0.72rem] tracking-[0.12em] uppercase">
                 {stat.label}
               </p>
-              <p className="mt-1.5 text-[0.66rem] tracking-[0.02em] text-ink/60">
+              <p className="mt-1.5 text-[0.66rem] tracking-[0.02em] text-ink/80">
                 {stat.note}
               </p>
             </Reveal>
@@ -170,7 +170,7 @@ export default function HomePage() {
               <h3 className="display mt-4 text-[1.45rem] leading-tight md:text-[1.6rem]">
                 {item.t}
               </h3>
-              <p className="mt-3 max-w-xl text-[0.86rem] leading-[1.75] text-ink/66">
+              <p className="mt-3 max-w-xl text-[0.86rem] leading-[1.75] text-ink/80">
                 {item.b}
               </p>
               {item.tags ? (
@@ -178,7 +178,7 @@ export default function HomePage() {
                   {item.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="border border-line-soft px-2.5 py-1 text-[0.58rem] tracking-[0.14em] uppercase text-ink/60"
+                      className="border border-line-soft px-2.5 py-1 text-[0.58rem] tracking-[0.14em] uppercase text-ink/80"
                     >
                       {tag}
                     </li>
@@ -197,7 +197,7 @@ export default function HomePage() {
             How we work
             <span aria-hidden="true">↗</span>
           </Link>
-          <p className="text-[0.66rem] tracking-[0.02em] text-ink/58">
+          <p className="text-[0.66rem] tracking-[0.02em] text-ink/80">
             One team, from first idea to published work.
           </p>
         </Reveal>
@@ -224,7 +224,7 @@ export default function HomePage() {
                   <h3 className="display text-[1.3rem] leading-tight md:col-span-5 md:text-[1.55rem]">
                     {item.title}
                   </h3>
-                  <p className="text-[0.86rem] leading-[1.75] text-ink/66 md:col-span-5">
+                  <p className="text-[0.86rem] leading-[1.75] text-ink/80 md:col-span-5">
                     {item.body}
                   </p>
                   <span

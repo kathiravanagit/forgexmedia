@@ -1,5 +1,3 @@
-"use client";
-
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Eye, Target, Users, Edit, Monitor } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -48,7 +46,7 @@ export function GrowthSystem({ className }: { className?: string }) {
         <span className="text-[0.5rem] sm:text-[0.6rem] tracking-[0.2em] uppercase text-charcoal font-bold">
           One Team
         </span>
-        <span className="text-[0.5rem] sm:text-[0.6rem] tracking-[0.2em] uppercase text-charcoal/50">
+        <span className="text-[0.5rem] sm:text-[0.6rem] tracking-[0.2em] uppercase text-charcoal/80">
           Forgexmedia
         </span>
       </div>
@@ -107,7 +105,7 @@ export function GrowthSystem({ className }: { className?: string }) {
 
       {/* Footer pipeline */}
       <div className="border-t border-line px-3 py-2.5 sm:px-6 sm:py-4">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.45rem] sm:text-[0.5rem] tracking-[0.16em] uppercase text-charcoal/50">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.45rem] sm:text-[0.5rem] tracking-[0.16em] uppercase text-charcoal/80">
           <span>Strategy</span>
           <span className="text-charcoal">→</span>
           <span>Content</span>

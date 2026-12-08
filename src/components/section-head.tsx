@@ -26,7 +26,7 @@ export function SectionHead({
         <p
           className={cn(
             "eyebrow flex items-center gap-3",
-            invert ? "text-paper/62" : "text-ink/60",
+            invert ? "text-paper/80" : "text-ink/80",
           )}
         >
           <span className={invert ? "text-crimson" : "text-ink"}>{index}</span>

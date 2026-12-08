@@ -27,7 +27,7 @@ export default function Footer() {
         <div className="grid gap-8 md:grid-cols-4">
           <div className="lg:col-span-2">
             <Logo href="/" className="mb-4" />
-            <p className="text-[0.75rem] tracking-[0.14em] text-ink/60 leading-snug max-w-xs">
+            <p className="text-[0.75rem] tracking-[0.14em] text-ink/80 leading-snug max-w-xs">
               Digital marketing and personal branding studio in Pondicherry.
             </p>
           </div>
@@ -81,10 +81,10 @@ export default function Footer() {
         <div
           className="mt-10 border-t border-line pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
         >
-          <p className="text-[0.68rem] tracking-[0.12em] text-ink/50">
+          <p className="text-[0.68rem] tracking-[0.12em] text-ink/80">
             © {site.copyrightYear} Forgexmedia Digital Marketing.
           </p>
-          <p className="text-[0.68rem] tracking-[0.12em] text-ink/50">
+          <p className="text-[0.68rem] tracking-[0.12em] text-ink/80">
             All rights reserved.
           </p>
         </div>

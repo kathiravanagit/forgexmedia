@@ -16,7 +16,7 @@ export function ServiceIndex({ services }: { services: Service[] }) {
             <span className="display text-[1.55rem] leading-[1.05] transition-transform duration-500 ease-out group-hover:translate-x-1.5 md:text-[2.15rem]">
               {service.title}
             </span>
-            <span className="col-span-2 text-[0.8rem] leading-relaxed text-ink/62 md:col-span-1 md:text-[0.84rem]">
+            <span className="col-span-2 text-[0.8rem] leading-relaxed text-ink/80 md:col-span-1 md:text-[0.84rem]">
               {service.tagline}
             </span>
             <span className="col-start-3 row-start-1 flex h-9 w-9 items-center justify-center border border-line text-ink/70 transition-all duration-300 group-hover:border-crimson group-hover:bg-crimson group-hover:text-paper md:col-start-auto md:row-start-auto">

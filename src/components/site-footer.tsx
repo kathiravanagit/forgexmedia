@@ -29,7 +29,7 @@ export function SiteFooter() {
 
         <div className="grid gap-10 sm:grid-cols-3 lg:col-span-6">
           <div>
-            <p className="eyebrow text-paper/40">Navigate</p>
+            <p className="eyebrow text-paper/75">Navigate</p>
             <ul className="mt-5 space-y-2.5 text-[0.9rem]">
               {nav.map((item) => (
                 <li key={item.href}>
@@ -44,7 +44,7 @@ export function SiteFooter() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow text-paper/40">Services</p>
+            <p className="eyebrow text-paper/75">Services</p>
             <ul className="mt-5 space-y-2.5 text-[0.85rem]">
               {services.map((service) => (
                 <li key={service.slug}>
@@ -59,7 +59,7 @@ export function SiteFooter() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow text-paper/40">Contact</p>
+            <p className="eyebrow text-paper/75">Contact</p>
             <ul className="mt-5 space-y-2.5 text-[0.9rem]">
               <li>
                 <a
@@ -103,10 +103,10 @@ export function SiteFooter() {
 
       <div className="container-x relative z-10 flex flex-col gap-6 border-t border-paper/15 py-8 md:flex-row md:items-center md:justify-between">
         <Logo tone="paper" />
-        <p className="text-[0.68rem] tracking-[0.08em] text-paper/60">
+        <p className="text-[0.68rem] tracking-[0.08em] text-paper/80">
           {site.location}
         </p>
-        <p className="text-[0.68rem] tracking-[0.08em] text-paper/60">
+        <p className="text-[0.68rem] tracking-[0.08em] text-paper/80">
           © {site.copyrightYear} {site.legal}. All rights reserved.
         </p>
       </div>
