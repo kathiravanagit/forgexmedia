@@ -8,10 +8,7 @@ export const site = {
   whatsappNumber: "919003773691",
   whatsappMessage:
     "Hi Forgexmedia, I'd like to discuss a growth strategy for my business.",
-  // Appended to the WhatsApp message and linked below the contact form.
-  googleFormUrl:
-    "https://docs.google.com/forms/d/e/1FAIpQLSe20HGkOHE1tBnVJBwSLItGYvcSZJBPq4RFaYTps6Y9fSIl9g/viewform",
-  email: "forgexmedia@gmail.com",
+  email: "forgexmedia123@gmail.com",
   location: "Pondicherry",
   bookingLabel: "Book your strategy call",
   copyrightYear: 2026,
@@ -21,6 +18,38 @@ export const site = {
     { label: "YouTube", href: "#" },
   ],
 };
+
+export type SiteForm = {
+  n: string;
+  name: string;
+  blurb: string;
+  formId: string;
+};
+
+// Both forms are embedded on the contact page, each in its own card.
+export const googleForms: SiteForm[] = [
+  {
+    n: "01",
+    name: "Send an enquiry",
+    blurb:
+      "The short version: who you are, what you need, and how we should reach you.",
+    formId: "1FAIpQLSemNJfWKpuSUB22DYYsxqAqg7cD2OBLLs9TW1jgZ972y8oGYQ",
+  },
+  {
+    n: "02",
+    name: "Connect with us",
+    blurb: "Fill this in and we will reach out to you, usually within one working day.",
+    formId: "1FAIpQLSe20HGkOHE1tBnVJBwSLItGYvcSZJBPq4RFaYTps6Y9fSIl9g",
+  },
+];
+
+export function formViewUrl(form: SiteForm) {
+  return `https://docs.google.com/forms/d/e/${form.formId}/viewform`;
+}
+
+export function formEmbedUrl(form: SiteForm) {
+  return `${formViewUrl(form)}?embedded=true`;
+}
 
 export const nav = [
   { label: "Home", href: "/" },

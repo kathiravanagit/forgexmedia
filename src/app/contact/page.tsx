@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BookingCall } from "@/components/booking-call";
-import { ContactForm } from "@/components/contact-form";
+import { EnquiryForms } from "@/components/enquiry-forms";
 import { FaqList } from "@/components/faq-list";
 import { Marquee } from "@/components/marquee";
 import { PageHero } from "@/components/page-hero";
@@ -51,29 +51,21 @@ export default function ContactPage() {
       </section>
 
       <section id="form" className="scroll-mt-24 border-b border-line">
-        <div className="container-x grid gap-14 py-16 md:py-24 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
-            <Reveal>
+        <div className="container-x py-16 md:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <Reveal className="lg:col-span-7">
               <p className="eyebrow text-ink">Or send a brief</p>
               <h2 className="display mt-5 text-[clamp(1.9rem,3.4vw,2.8rem)]">
                 Start with the short version.
               </h2>
               <p className="lede mt-4 max-w-xl">
-                Nothing here is a commitment. We use it to prepare for the call
-                so you do not have to repeat yourself.
+                Both forms go straight to our inbox. Nothing here is a
+                commitment - we use it to prepare for the call so you do not
+                have to repeat yourself.
               </p>
             </Reveal>
-            <Reveal className="mt-10" delay={0.05}>
-              <Suspense
-                fallback={<div className="min-h-[26rem]" aria-hidden="true" />}
-              >
-                <ContactForm />
-              </Suspense>
-            </Reveal>
-          </div>
 
-          <aside className="lg:col-span-4 lg:col-start-9">
-            <Reveal>
+            <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.05}>
               <div className="border border-line bg-card p-6">
                 <p className="eyebrow text-ink/60">Prefer to talk?</p>
                 <h3 className="display mt-4 text-[1.4rem]">
@@ -98,10 +90,8 @@ export default function ContactPage() {
                   WhatsApp us <span aria-hidden="true">↗</span>
                 </a>
               </div>
-            </Reveal>
 
-            <Reveal className="mt-8" delay={0.06}>
-              <div className="border-t border-line pt-5">
+              <div className="mt-8 border-t border-line pt-5">
                 <p className="eyebrow text-ink/58">Direct</p>
                 <ul className="mt-4 space-y-3 text-[0.85rem]">
                   <li className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
@@ -131,7 +121,15 @@ export default function ContactPage() {
                 </ul>
               </div>
             </Reveal>
-          </aside>
+          </div>
+
+          <Reveal className="mt-12" delay={0.08}>
+            <Suspense
+              fallback={<div className="min-h-[70rem]" aria-hidden="true" />}
+            >
+              <EnquiryForms />
+            </Suspense>
+          </Reveal>
         </div>
       </section>
 

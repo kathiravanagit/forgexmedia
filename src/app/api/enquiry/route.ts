@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 
-// Enquiries and bookings from the site forms are delivered to this inbox.
-const RECIPIENT = "sandysanthosh41061@gmail.com";
+// Booking requests from the site are delivered to this inbox. Enquiries now go
+// through the Google Forms embedded on the contact page.
+const RECIPIENT = "forgexmedia123@gmail.com";
 const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${RECIPIENT}`;
 
 // Chrome on Android - the platform most visitors use. See the fetch headers
@@ -177,7 +178,7 @@ export async function POST(request: Request) {
       if (typeof data?.message === "string" && /activ/i.test(data.message)) {
         console.error(
           "[enquiry] ACTION REQUIRED: FormSubmit needs a one-time activation. " +
-            "Open the sandysanthosh41061@gmail.com inbox and click the " +
+            "Open the forgexmedia123@gmail.com inbox and click the " +
             "'Activate Form' link for " +
             SITE_ORIGIN +
             ". Submissions fail until that is done.",

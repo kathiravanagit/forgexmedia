@@ -32,13 +32,15 @@ npm start
 
 ## Things to replace before launch
 
-1. **Google Form** — `site.googleFormUrl` in `src/lib/site.ts` points at the live
-   form and is linked below the contact form and in the success state.
-2. **Contact + booking delivery** — both forms POST to `/api/enquiry`, which
+1. **Google Forms** — `googleForms` in `src/lib/site.ts` holds both form ids.
+   Both are embedded on the contact page, each in its own animated card. The
+   built-in enquiry form has been removed; only the booking panel still posts
+   to our own API.
+2. **Booking delivery** — the booking panel POSTs to `/api/enquiry`, which
    validates, applies a honeypot and a per-IP burst limit, then forwards to
-   FormSubmit for delivery to `sandysanthosh41061@gmail.com`. FormSubmit scopes
-   activation per origin, so serving the site from a new domain needs one
-   "Activate Form" click for that origin.
+   FormSubmit for delivery to `forgexmedia123@gmail.com`. FormSubmit scopes
+   activation per address and origin: a new recipient or domain needs one
+   "Activate Form" click in that inbox before delivery starts.
 3. **Booking calendar** — confirms in the UI, offers an `.ics` download and a
    WhatsApp confirmation, and emails the request. Connect it to a real
    calendar/booking backend before launch.

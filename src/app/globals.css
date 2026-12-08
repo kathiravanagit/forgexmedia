@@ -374,6 +374,89 @@
     pointer-events: none;
   }
 
+  /* Google Form windows: the rule draws in once the card is on screen, the
+     frame lifts on hover, and a crimson scan runs while Google's iframe loads. */
+  .form-window {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    transition:
+      border-color 0.5s ease,
+      box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .form-window:hover,
+  .form-window:focus-within {
+    border-color: var(--line-strong);
+    box-shadow: 0 24px 50px -34px rgba(17, 17, 17, 0.6);
+  }
+  .form-rule {
+    position: absolute;
+    inset: -1px -1px auto -1px;
+    height: 2px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition:
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--form-delay, 0ms),
+      background-color 0.35s ease;
+  }
+  .form-window.is-in .form-rule {
+    transform: scaleX(1);
+  }
+  .form-window:hover .form-rule,
+  .form-window:focus-within .form-rule {
+    background: var(--crimson);
+  }
+  .open-arrow {
+    display: inline-block;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .form-window:hover .open-arrow,
+  .form-window:focus-within .open-arrow {
+    transform: translate(2px, -2px);
+  }
+  .form-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: var(--card);
+    transition:
+      opacity 0.45s ease,
+      visibility 0.45s ease;
+  }
+  .form-loading-done {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .form-loading-bar {
+    position: relative;
+    display: block;
+    width: 92px;
+    height: 2px;
+    overflow: hidden;
+    background: rgba(17, 17, 17, 0.14);
+  }
+  .form-loading-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 38%;
+    background: var(--crimson);
+    animation: form-scan 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .form-loading-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgb(17 17 17 / 0.55);
+  }
+
   .hero-wash {
     background-color: var(--paper);
   }
@@ -517,8 +600,17 @@
   .hub-pulse,
   .node-pulse,
   .wa-halo::before,
+  .form-loading-bar::after,
   [class*="animate-\\[card-enter"] {
     animation: none !important;
+  }
+  .form-rule {
+    transition: background-color 0.35s ease;
+    transform: scaleX(1);
+  }
+  .form-loading-bar::after {
+    width: 100%;
+    opacity: 0.45;
   }
   * {
     scroll-behavior: auto !important;
