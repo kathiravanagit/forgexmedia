@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { booking, site, whatsappHref } from "@/lib/site";
+import { bookingMailto, sendBooking } from "@/lib/booking-delivery";
 
 const emptySubscribe = () => () => {};
 
@@ -191,24 +192,19 @@ export function BookingCall() {
 
     setSending(true);
     try {
-      const response = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          kind: "booking",
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          date: selectedDate,
-          time: selectedTime,
-          type: callType,
-          service,
-        }),
+      const sent = await sendBooking({
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        date: selectedDate,
+        time: selectedTime,
+        type: callType,
+        service,
       });
-      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      if (!sent) throw new Error("Delivery failed");
       setDone(true);
     } catch {
-      setSendError("We could not send that just now. Please try again.");
+      setSendError("We could not reach our mail service just now.");
     } finally {
       setSending(false);
     }
@@ -217,6 +213,16 @@ export function BookingCall() {
   const bookingWhatsApp = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
     `Hi Forgexmedia, I've booked a strategy call for ${longDate(selectedDate)} at ${selectedTime} IST (${callType}) about ${service}. - ${name}`,
   )}`;
+
+  const bookingEmail = bookingMailto({
+    name,
+    email,
+    phone,
+    date: selectedDate,
+    time: selectedTime,
+    type: callType,
+    service,
+  });
 
   const downloadCalendar = () => {
     if (!selectedDate || !selectedTime) return;
@@ -261,12 +267,12 @@ export function BookingCall() {
               Your slot is ready.
             </h3>
             <p className="lede lede-light mt-4 max-w-xl">
-              Send it to us on WhatsApp and we&apos;ll confirm by email, with
-              the{" "}
+              Your request has reached our inbox. Send the same details on
+              WhatsApp if you want it confirmed faster - we will email the{" "}
               {callType === "Google Meet"
                 ? "Google Meet link"
                 : "call details"}{" "}
-              sent to {email} before the call.
+              to {email} before the call.
             </p>
           </div>
 
@@ -603,17 +609,27 @@ export function BookingCall() {
               role="alert"
               className="mt-3 border-l-2 border-crimson pl-3 text-[0.7rem] leading-relaxed text-paper"
             >
-              <p>{sendError}</p>
+              <p>{sendError} Your details are filled in below - send them either
+                way and we will confirm your slot.</p>
               {selectedDate && selectedTime ? (
-                <a
-                  href={bookingWhatsApp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 border-b border-paper/40 pb-0.5 font-bold transition-colors hover:border-paper"
-                >
-                  Send these details on WhatsApp
-                  <span aria-hidden="true">↗</span>
-                </a>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
+                  <a
+                    href={bookingWhatsApp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 border-b border-paper/40 pb-0.5 font-bold transition-colors hover:border-paper"
+                  >
+                    Send on WhatsApp
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href={bookingEmail}
+                    className="inline-flex items-center gap-1.5 border-b border-paper/40 pb-0.5 font-bold transition-colors hover:border-paper"
+                  >
+                    Send by email
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
               ) : null}
             </div>
           ) : null}

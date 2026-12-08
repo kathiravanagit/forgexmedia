@@ -1,19 +1,12 @@
 import { NextResponse } from "next/server";
+import { deliver } from "@/lib/mailer";
 
 // Booking requests from the site are delivered to this inbox. Enquiries now go
-// through the Google Forms embedded on the contact page.
-const RECIPIENT = "forgexmedia123@gmail.com";
-const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${RECIPIENT}`;
-
-// Chrome on Android - the platform most visitors use. See the fetch headers
-// below for why a browser-looking UA is required.
-const BROWSER_USER_AGENT =
-  "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36";
-
-// FormSubmit scopes its one-time activation to this origin, so it must match
-// the domain the site is served from.
-const SITE_ORIGIN = "https://forgexmedia.vercel.app";
-
+// through the Google Forms linked from the contact page.
+//
+// Delivery runs through src/lib/mailer.ts (Resend first, FormSubmit as a
+// spare). If every relay is down the submission is written to the function log
+// instead of being dropped.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const LIMITS = {
@@ -142,71 +135,14 @@ export async function POST(request: Request) {
     return fail("Please check the highlighted fields.", 400, errors);
   }
 
-  try {
-    const res = await fetch(FORMSUBMIT_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        // FormSubmit treats a POST without these as if it came from a local
-        // HTML file and refuses it. They must look like a real web origin.
-        // Activation is scoped to this origin, so changing it means the new
-        // domain needs its own one-time "Activate Form" click.
-        Origin: SITE_ORIGIN,
-        Referer: `${SITE_ORIGIN}/contact`,
-        // FormSubmit sits behind Cloudflare, which serves a JS challenge to
-        // Node's default user agent from a datacenter IP (403 "Just a
-        // moment..."). The identical request with a browser UA passes, so we
-        // present one. Verified against production before adding this.
-        "User-Agent": BROWSER_USER_AGENT,
-      },
-      body: JSON.stringify({
-        _subject: subject.replace(/[\r\n]+/g, " "),
-        _template: "table",
-        _captcha: "false",
-        ...fields,
-      }),
-      cache: "no-store",
-    });
-    // FormSubmit labels its replies JSON but may answer with an HTML
-    // challenge page instead, so read the body first and parse afterwards.
-    const raw = await res.text();
-    let data: { success?: string | boolean; message?: string } | null = null;
-    try {
-      data = JSON.parse(raw) as { success?: string | boolean; message?: string };
-    } catch {
-      data = null;
-    }
-
-    if (!res.ok || !data || (data.success !== "true" && data.success !== true)) {
-      console.error(
-        "[enquiry] FormSubmit rejected the submission",
-        res.status,
-        data ?? raw.slice(0, 300),
-      );
-      if (typeof data?.message === "string" && /activ/i.test(data.message)) {
-        console.error(
-          "[enquiry] ACTION REQUIRED: FormSubmit needs a one-time activation. " +
-            "Open the forgexmedia123@gmail.com inbox and click the " +
-            "'Activate Form' link for " +
-            SITE_ORIGIN +
-            ". Submissions fail until that is done.",
-        );
-      }
-      logUndelivered(subject, fields);
-      return fail(
-        "We could not send that just now. Please try again or message us on WhatsApp.",
-        502,
-      );
-    }
-
-    return NextResponse.json({ ok: true });
-  } catch (error) {
-    console.error("[enquiry] delivery failed", error);
-    logUndelivered(subject, fields);
-    return fail(
-      "We could not send that just now. Please try again or message us on WhatsApp.",
-      502,
-    );
+  const result = await deliver(subject, fields, email);
+  if (result.ok) {
+    return NextResponse.json({ ok: true, via: result.via });
   }
+
+  logUndelivered(subject, fields);
+  return fail(
+    "We could not reach our mail service just now. Your details are filled in - send them on WhatsApp or by email and we will confirm.",
+    502,
+  );
 }

@@ -40,10 +40,19 @@ npm start
    form takes its place. The built-in enquiry form has been removed; only the
    booking panel still posts to our own API.
 2. **Booking delivery** — the booking panel POSTs to `/api/enquiry`, which
-   validates, applies a honeypot and a per-IP burst limit, then forwards to
-   FormSubmit for delivery to `forgexmedia123@gmail.com`. FormSubmit scopes
-   activation per address and origin: a new recipient or domain needs one
-   "Activate Form" click in that inbox before delivery starts.
+   validates, applies a honeypot and a per-IP burst limit, then hands the mail
+   to `src/lib/mailer.ts`. That tries **Resend** first (`RESEND_API_KEY`, and
+   optionally `MAIL_FROM`) and **FormSubmit** second, which needs no account.
+
+   Resend in sandbox mode sends from `onboarding@resend.dev` and only to the
+   address the Resend account was opened with, so open it with — and address the
+   booking to — `forgexmedia123@gmail.com`; set `MAIL_FROM` once a domain is
+   verified. FormSubmit scopes activation per address and origin: a new
+   recipient or domain needs one "Activate Form" click in that inbox first.
+
+   If both relays are down the submission is written to the function log and the
+   panel offers the same details as a WhatsApp message or a prefilled email, so
+   the lead is never lost.
 3. **Booking calendar** — confirms in the UI, offers an `.ics` download and a
    WhatsApp confirmation, and emails the request. Connect it to a real
    calendar/booking backend before launch.
