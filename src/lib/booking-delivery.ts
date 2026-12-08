@@ -21,6 +21,10 @@ export async function sendBooking(payload: BookingPayload) {
   try {
     const res = await fetch("/api/enquiry", {
       method: "POST",
+      signal:
+        typeof AbortSignal !== "undefined" && "timeout" in AbortSignal
+          ? AbortSignal.timeout(20000)
+          : undefined,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ kind: "booking", ...payload }),
     });

@@ -68,6 +68,7 @@ async function viaResend(
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    signal: AbortSignal.timeout(8000),
     headers: {
       Authorization: `Bearer ${key}`,
       "Content-Type": "application/json",
@@ -99,6 +100,7 @@ async function viaFormSubmit(
 ): Promise<Delivery> {
   const res = await fetch(`https://formsubmit.co/ajax/${RECIPIENT}`, {
     method: "POST",
+    signal: AbortSignal.timeout(8000),
     headers: {
       "Content-Type": "application/json",
       Accept: "application/json",
