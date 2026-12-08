@@ -645,7 +645,7 @@ export function BookingCall() {
           />
 
           <p className="mt-3 text-[0.6rem] leading-relaxed text-paper/45">
-            Prefer to type? Use the forms below, or{" "}
+            Prefer to type? Use the form below, or{" "}
             <a
               href={whatsappHref}
               target="_blank"

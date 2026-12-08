@@ -3,7 +3,7 @@ import { SplitHeading, type HeadlineLine } from "@/components/split-heading";
 import { cn } from "@/lib/utils";
 
 type PageHeroProps = {
-  index: string;
+  index?: string;
   label: string;
   lines: (HeadlineLine | string)[];
   intro: ReactNode;
@@ -23,8 +23,12 @@ export function PageHero({
     <section className={cn("hero-wash border-b border-line", className)}>
       <div className="container-x pt-10 pb-14 md:pt-14 md:pb-20">
         <div className="flex items-center justify-between gap-4 border-b border-line pb-5">
-          <p className="eyebrow text-ink/60">{index}</p>
-          <p className="eyebrow text-ink">{label}</p>
+          {index ? <p className="eyebrow text-ink/60">{index}</p> : null}
+          <p
+            className={`eyebrow text-ink${index ? "" : " ml-auto"}`}
+          >
+            {label}
+          </p>
         </div>
 
         <div className="grid gap-10 pt-10 lg:grid-cols-12 lg:gap-12">

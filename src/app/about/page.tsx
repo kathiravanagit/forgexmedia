@@ -66,7 +66,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        index="04 / About"
         label="The studio"
         lines={[
           "We build brands",

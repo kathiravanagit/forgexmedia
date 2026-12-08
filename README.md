@@ -32,13 +32,12 @@ npm start
 
 ## Things to replace before launch
 
-1. **Google Forms** — `googleForms` in `src/lib/site.ts` holds both form ids and
-   their card copy. The contact page links to each form; they are not embedded,
-   so the form opens in Google Forms in a new tab and its own colours (set with
-   the palette icon) apply. The second id (`…1FAIpQLSe20…`) is retired: Google
-   answers "file does not exist". Replace the id, or drop the entry, when a live
-   form takes its place. The built-in enquiry form has been removed; only the
-   booking panel still posts to our own API.
+1. **Google Forms** — `googleForms` in `src/lib/site.ts` holds the form id and
+   card copy. The contact page links to the form; it is not embedded, so the form
+   opens in Google Forms in a new tab and its own colours (set with the palette
+   icon) apply. The built-in enquiry form has been removed; only the booking
+   panel still posts to our own API. To add a second form, append an entry to
+   `googleForms`; a second card appears and the grid splits in two.
 2. **Booking delivery** — the booking panel POSTs to `/api/enquiry`, which
    validates, applies a honeypot and a per-IP burst limit, then hands the mail
    to `src/lib/mailer.ts`. That tries **Resend** first (`RESEND_API_KEY`, and

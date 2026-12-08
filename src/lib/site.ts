@@ -18,27 +18,19 @@ export const site = {
 };
 
 export type SiteForm = {
-  n: string;
   name: string;
   blurb: string;
   formId: string;
 };
 
-// Both forms are linked from the contact page, each in its own card. They are
-// not embedded: the form opens in Google Forms in a new tab.
+// The contact page links to the form, in its own card. It is not embedded: the
+// form opens in Google Forms in a new tab.
 export const googleForms: SiteForm[] = [
   {
-    n: "01",
     name: "Work with us",
     blurb:
       "The short version: who you are, what you need, and how we should reach you.",
     formId: "1FAIpQLSemNJfWKpuSUB22DYYsxqAqg7cD2OBLLs9TW1jgZ972y8oGYQ",
-  },
-  {
-    n: "02",
-    name: "Connect with us",
-    blurb: "Fill this in and we will reach out to you, usually within one working day.",
-    formId: "1FAIpQLSe20HGkOHE1tBnVJBwSLItGYvcSZJBPq4RFaYTps6Y9fSIl9g",
   },
 ];
 

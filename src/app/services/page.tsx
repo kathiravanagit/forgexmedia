@@ -15,7 +15,6 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        index="02 / Services"
         label="Digital marketing & personal branding"
         lines={[
           "Everything you need",

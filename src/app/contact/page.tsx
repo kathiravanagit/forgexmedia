@@ -18,7 +18,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        index="05 / Contact"
         label="Book a free strategy call"
         lines={["Tell us what", { text: "you're building.", accent: true }]}
         intro="A free 30-minute call, a look at what you have, and an honest read on whether we can help. Pick a slot below or send a short brief."
@@ -58,7 +57,7 @@ export default function ContactPage() {
                 Start with the short version.
               </h2>
               <p className="lede mt-4 max-w-xl">
-                Both forms open in Google Forms and go straight to our inbox.
+                The form opens in Google Forms and goes straight to our inbox.
                 Nothing here is a commitment - we use it to prepare for the
                 call so you do not have to repeat yourself.
               </p>

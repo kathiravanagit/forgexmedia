@@ -47,8 +47,7 @@ export function GoogleFormCard({
       <span className="form-rule" aria-hidden="true" />
 
       <div className="flex flex-1 flex-col px-5 py-6 sm:px-7 sm:py-7">
-        <div className="flex items-start justify-between gap-6">
-          <p className="text-[0.6rem] tracking-[0.18em] text-ink/55">{form.n}</p>
+        <div className="flex justify-end">
           <span className="inline-flex items-center gap-1.5 text-[0.6rem] font-bold tracking-[0.14em] uppercase text-ink/55">
             Google Forms
             <span className="open-arrow" aria-hidden="true">

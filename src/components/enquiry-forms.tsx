@@ -30,7 +30,13 @@ export function EnquiryForms() {
           form&apos;s service question so we can prepare.
         </p>
       ) : null}
-      <div className="grid gap-6 lg:grid-cols-2 xl:gap-8">
+      <div
+        className={
+          googleForms.length > 1
+            ? "grid gap-6 lg:grid-cols-2 xl:gap-8"
+            : "grid max-w-2xl gap-6"
+        }
+      >
         {googleForms.map((form, i) => (
           <GoogleFormCard key={form.formId} form={form} index={i} />
         ))}
