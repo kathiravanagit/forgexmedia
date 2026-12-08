@@ -577,6 +577,23 @@
   }
 }
 
+/* Reduce continuous and entrance animation work on phones without changing
+   typography, layout, content, or desktop motion. */
+@media (max-width: 767px) {
+  .marquee-track,
+  .reveal-on-scroll,
+  .split-heading-line,
+  .spin-slow,
+  .orbit-breathe,
+  .orbit-breathe-reverse,
+  .hub-pulse,
+  .node-pulse,
+  .wa-halo::before,
+  [class*="animate-[card-enter"] {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
   .reveal-on-scroll,
