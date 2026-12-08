@@ -47,8 +47,8 @@ npm start
 3. **Booking calendar** — confirms in the UI, offers an `.ics` download and a
    WhatsApp confirmation, and emails the request. Connect it to a real
    calendar/booking backend before launch.
-4. **Socials** — `site.email` is live; `site.socials` are `#` placeholders.
-   Replace them with the real profile URLs.
+4. **Socials** — `site.email` and `site.socials` (Instagram) are live; both
+   footers link them. Add more entries to `site.socials` for other profiles.
 5. **Domain** — `metadataBase` in `src/app/layout.tsx` points at
    `forgexmedia.vercel.app`. Update it when a custom domain goes live.
 

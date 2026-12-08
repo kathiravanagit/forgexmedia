@@ -13,9 +13,7 @@ export const site = {
   bookingLabel: "Book your strategy call",
   copyrightYear: 2026,
   socials: [
-    { label: "Instagram", href: "#" },
-    { label: "LinkedIn", href: "#" },
-    { label: "YouTube", href: "#" },
+    { label: "Instagram", href: "https://www.instagram.com/forge.media._/" },
   ],
 };
 

@@ -81,9 +81,18 @@ export function SiteFooter() {
                 <li key={social.label}>
                   <a
                     href={social.href}
+                    target={social.href.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      social.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                     className="text-paper/75 transition-colors hover:text-crimson"
                   >
                     {social.label}
+                    {social.href.startsWith("http") ? (
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    ) : null}
                   </a>
                 </li>
               ))}

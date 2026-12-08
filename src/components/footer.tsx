@@ -13,6 +13,11 @@ const contactLinks = [
   { label: site.email, href: `mailto:${site.email}` },
   { label: site.phoneDisplay, href: `tel:+${site.whatsappNumber}` },
   { label: "WhatsApp", href: whatsappHref, blank: true },
+  ...site.socials.map((social) => ({
+    label: social.label,
+    href: social.href,
+    blank: social.href.startsWith("http"),
+  })),
 ];
 
 export default function Footer() {
