@@ -39,6 +39,13 @@ export function GoogleFormCard({
     return () => observer.disconnect();
   }, []);
 
+  // The overlay is a courtesy, not a gate: if Google's page never reports a
+  // load (a hung request, a blocking extension), stop covering the frame.
+  useEffect(() => {
+    const timer = setTimeout(() => setLoaded(true), 8000);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <article
       ref={ref}
